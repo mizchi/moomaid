@@ -22,31 +22,35 @@ pub fn render_svg_checked(String, options? : SvgOptions) -> Result[String, Parse
 
 pub fn render_to_string(String, options? : Options) -> String
 
-pub fn svg_options_from_theme(String, font? : String, transparent? : Bool, padding? : Int) -> SvgOptions?
+pub fn svg_options_from_theme(String, font? : String, transparent? : Bool, padding? : Int32) -> SvgOptions?
 
 pub let themes : Map[String, DiagramColors]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub enum ActorKind {
   Participant
   Actor
-} derive(Eq, @debug.Debug)
+}
 pub fn ActorKind::equal(Self, Self) -> Bool
 pub fn ActorKind::not_equal(Self, Self) -> Bool
 pub fn ActorKind::to_repr(Self) -> @debug.Repr
 
-type Canvas derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Canvas
 pub fn Canvas::equal(Self, Self) -> Bool
 pub fn Canvas::not_equal(Self, Self) -> Bool
 pub fn Canvas::to_repr(Self) -> @debug.Repr
 
-type Defaults derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Defaults
 pub fn Defaults::equal(Self, Self) -> Bool
 pub fn Defaults::not_equal(Self, Self) -> Bool
 pub fn Defaults::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct DiagramColors {
   bg : String
   fg : String
@@ -55,113 +59,125 @@ pub struct DiagramColors {
   muted : String
   surface : String
   border : String
-} derive(Eq, @debug.Debug)
+}
 pub fn DiagramColors::equal(Self, Self) -> Bool
 pub fn DiagramColors::not_equal(Self, Self) -> Bool
 pub fn DiagramColors::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum DiagramKind {
   Flowchart
   State
   Class
   Er
-} derive(Eq, @debug.Debug)
+}
 pub fn DiagramKind::equal(Self, Self) -> Bool
 pub fn DiagramKind::not_equal(Self, Self) -> Bool
 pub fn DiagramKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum Direction {
   TD
   LR
   BT
   RL
-} derive(Eq, @debug.Debug)
+}
 pub fn Direction::equal(Self, Self) -> Bool
 pub fn Direction::not_equal(Self, Self) -> Bool
 pub fn Direction::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GanttDiagram {
   title : String?
   date_format : String?
   tasks : Array[GanttTask]
-} derive(Eq, @debug.Debug)
+}
 pub fn GanttDiagram::equal(Self, Self) -> Bool
 pub fn GanttDiagram::not_equal(Self, Self) -> Bool
 pub fn GanttDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GanttTask {
   section : String?
   name : String
   start : String
   duration : String
   status : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn GanttTask::equal(Self, Self) -> Bool
 pub fn GanttTask::not_equal(Self, Self) -> Bool
 pub fn GanttTask::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GitGraphDiagram {
   events : Array[GitGraphEvent]
-} derive(Eq, @debug.Debug)
+}
 pub fn GitGraphDiagram::equal(Self, Self) -> Bool
 pub fn GitGraphDiagram::not_equal(Self, Self) -> Bool
 pub fn GitGraphDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum GitGraphEvent {
   Commit(String, String)
   Branch(String)
   Checkout(String)
   Merge(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn GitGraphEvent::equal(Self, Self) -> Bool
 pub fn GitGraphEvent::not_equal(Self, Self) -> Bool
 pub fn GitGraphEvent::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GraphDiagram {
   kind : DiagramKind
   direction : Direction
   nodes : Array[GraphNode]
   edges : Array[GraphEdge]
   subgraphs : Array[GraphSubgraph]
-} derive(Eq, @debug.Debug)
+}
 pub fn GraphDiagram::equal(Self, Self) -> Bool
 pub fn GraphDiagram::not_equal(Self, Self) -> Bool
 pub fn GraphDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GraphEdge {
   from : String
   to : String
   label : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn GraphEdge::equal(Self, Self) -> Bool
 pub fn GraphEdge::not_equal(Self, Self) -> Bool
 pub fn GraphEdge::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GraphNode {
   id : String
   label : String
   shape : NodeShape
   sections : Array[Array[String]]
-} derive(Eq, @debug.Debug)
+}
 pub fn GraphNode::equal(Self, Self) -> Bool
 pub fn GraphNode::not_equal(Self, Self) -> Bool
 pub fn GraphNode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct GraphSubgraph {
   id : String
   label : String
   node_ids : Array[String]
-  depth : Int
-} derive(Eq, @debug.Debug)
+  depth : Int32
+}
 pub fn GraphSubgraph::equal(Self, Self) -> Bool
 pub fn GraphSubgraph::not_equal(Self, Self) -> Bool
 pub fn GraphSubgraph::to_repr(Self) -> @debug.Repr
 
-type LayoutBox derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type LayoutBox
 pub fn LayoutBox::equal(Self, Self) -> Bool
 pub fn LayoutBox::not_equal(Self, Self) -> Bool
 pub fn LayoutBox::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum MermaidDiagram {
   Graph(GraphDiagram)
   Sequence(SequenceDiagram)
@@ -169,11 +185,12 @@ pub enum MermaidDiagram {
   GitGraph(GitGraphDiagram)
   Gantt(GanttDiagram)
   Outline(OutlineDiagram)
-} derive(Eq, @debug.Debug)
+}
 pub fn MermaidDiagram::equal(Self, Self) -> Bool
 pub fn MermaidDiagram::not_equal(Self, Self) -> Bool
 pub fn MermaidDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum NodeShape {
   Rect
   Rounded
@@ -181,122 +198,138 @@ pub enum NodeShape {
   Diamond
   StateStart
   StateEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn NodeShape::equal(Self, Self) -> Bool
 pub fn NodeShape::not_equal(Self, Self) -> Bool
 pub fn NodeShape::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Options {
   use_ascii : Bool
-  padding_x : Int
-  padding_y : Int
-  box_border_padding : Int
-  max_width : Int
-} derive(Eq, @debug.Debug)
+  padding_x : Int32
+  padding_y : Int32
+  box_border_padding : Int32
+  max_width : Int32
+}
 pub fn Options::equal(Self, Self) -> Bool
 pub fn Options::not_equal(Self, Self) -> Bool
 pub fn Options::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct OutlineDiagram {
   kind : OutlineKind
   title : String?
   items : Array[OutlineItem]
-} derive(Eq, @debug.Debug)
+}
 pub fn OutlineDiagram::equal(Self, Self) -> Bool
 pub fn OutlineDiagram::not_equal(Self, Self) -> Bool
 pub fn OutlineDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct OutlineItem {
-  depth : Int
+  depth : Int32
   label : String
-} derive(Eq, @debug.Debug)
+}
 pub fn OutlineItem::equal(Self, Self) -> Bool
 pub fn OutlineItem::not_equal(Self, Self) -> Bool
 pub fn OutlineItem::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum OutlineKind {
   Mindmap
   Journey
   Pie
-} derive(Eq, @debug.Debug)
+}
 pub fn OutlineKind::equal(Self, Self) -> Bool
 pub fn OutlineKind::not_equal(Self, Self) -> Bool
 pub fn OutlineKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum OutputFormat {
   Ascii
   Svg
-} derive(Eq, @debug.Debug)
+}
 pub fn OutputFormat::equal(Self, Self) -> Bool
 pub fn OutputFormat::not_equal(Self, Self) -> Bool
 pub fn OutputFormat::parse(StringView) -> Self?
 pub fn OutputFormat::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct ParseDiagnostic {
-  line : Int
-  column : Int
+  line : Int32
+  column : Int32
   message : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ParseDiagnostic::display(Self) -> String
 pub fn ParseDiagnostic::equal(Self, Self) -> Bool
 pub fn ParseDiagnostic::not_equal(Self, Self) -> Bool
 pub fn ParseDiagnostic::to_repr(Self) -> @debug.Repr
 
-type Point derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type Point
 pub fn Point::equal(Self, Self) -> Bool
 pub fn Point::not_equal(Self, Self) -> Bool
 pub fn Point::to_repr(Self) -> @debug.Repr
 
-type PositionedActor derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PositionedActor
 pub fn PositionedActor::equal(Self, Self) -> Bool
 pub fn PositionedActor::not_equal(Self, Self) -> Bool
 pub fn PositionedActor::to_repr(Self) -> @debug.Repr
 
-type PositionedEdge derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PositionedEdge
 pub fn PositionedEdge::equal(Self, Self) -> Bool
 pub fn PositionedEdge::not_equal(Self, Self) -> Bool
 pub fn PositionedEdge::to_repr(Self) -> @debug.Repr
 
-type PositionedGraph derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PositionedGraph
 pub fn PositionedGraph::equal(Self, Self) -> Bool
 pub fn PositionedGraph::not_equal(Self, Self) -> Bool
 pub fn PositionedGraph::to_repr(Self) -> @debug.Repr
 
-type PositionedMessage derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PositionedMessage
 pub fn PositionedMessage::equal(Self, Self) -> Bool
 pub fn PositionedMessage::not_equal(Self, Self) -> Bool
 pub fn PositionedMessage::to_repr(Self) -> @debug.Repr
 
-type PositionedNode derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PositionedNode
 pub fn PositionedNode::equal(Self, Self) -> Bool
 pub fn PositionedNode::not_equal(Self, Self) -> Bool
 pub fn PositionedNode::to_repr(Self) -> @debug.Repr
 
-type PositionedSequence derive(Eq, @debug.Debug)
+#derive(Eq, @debug.Debug)
+type PositionedSequence
 pub fn PositionedSequence::equal(Self, Self) -> Bool
 pub fn PositionedSequence::not_equal(Self, Self) -> Bool
 pub fn PositionedSequence::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SequenceActor {
   id : String
   label : String
   kind : ActorKind
-} derive(Eq, @debug.Debug)
+}
 pub fn SequenceActor::equal(Self, Self) -> Bool
 pub fn SequenceActor::not_equal(Self, Self) -> Bool
 pub fn SequenceActor::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SequenceDiagram {
   actors : Array[SequenceActor]
   messages : Array[SequenceMessage]
   events : Array[SequenceEvent]
   autonumber : Bool
   has_extended_syntax : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn SequenceDiagram::equal(Self, Self) -> Bool
 pub fn SequenceDiagram::not_equal(Self, Self) -> Bool
 pub fn SequenceDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum SequenceEvent {
   Message(SequenceMessage)
   Note(String, String)
@@ -306,21 +339,23 @@ pub enum SequenceEvent {
   BlockElse(String)
   BlockAnd(String)
   BlockEnd
-} derive(Eq, @debug.Debug)
+}
 pub fn SequenceEvent::equal(Self, Self) -> Bool
 pub fn SequenceEvent::not_equal(Self, Self) -> Bool
 pub fn SequenceEvent::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SequenceMessage {
   from : String
   to : String
   text : String
   dashed : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn SequenceMessage::equal(Self, Self) -> Bool
 pub fn SequenceMessage::not_equal(Self, Self) -> Bool
 pub fn SequenceMessage::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct SvgOptions {
   bg : String?
   fg : String?
@@ -331,11 +366,11 @@ pub struct SvgOptions {
   border : String?
   font : String?
   transparent : Bool?
-  padding : Int?
+  padding : Int32?
   title : String?
   description : String?
   debug_layout : Bool?
-} derive(Eq, @debug.Debug)
+}
 pub fn SvgOptions::equal(Self, Self) -> Bool
 pub fn SvgOptions::not_equal(Self, Self) -> Bool
 pub fn SvgOptions::to_repr(Self) -> @debug.Repr
@@ -343,22 +378,24 @@ pub fn SvgOptions::with_background(Self, String) -> Self
 pub fn SvgOptions::with_debug_layout(Self) -> Self
 pub fn SvgOptions::with_description(Self, String) -> Self
 pub fn SvgOptions::with_font(Self, String) -> Self
-pub fn SvgOptions::with_padding(Self, Int) -> Self
+pub fn SvgOptions::with_padding(Self, Int32) -> Self
 pub fn SvgOptions::with_title(Self, String) -> Self
 pub fn SvgOptions::with_transparent(Self) -> Self
 
+#derive(Eq, @debug.Debug)
 pub struct TimelineDiagram {
   title : String?
   items : Array[TimelineItem]
-} derive(Eq, @debug.Debug)
+}
 pub fn TimelineDiagram::equal(Self, Self) -> Bool
 pub fn TimelineDiagram::not_equal(Self, Self) -> Bool
 pub fn TimelineDiagram::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub struct TimelineItem {
   period : String
   events : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn TimelineItem::equal(Self, Self) -> Bool
 pub fn TimelineItem::not_equal(Self, Self) -> Bool
 pub fn TimelineItem::to_repr(Self) -> @debug.Repr

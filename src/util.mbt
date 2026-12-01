@@ -94,7 +94,7 @@ fn strip_quotes(text : String) -> String {
 }
 
 ///|
-fn max_int(a : Int, b : Int) -> Int {
+fn max_int(a : Int32, b : Int32) -> Int32 {
   if a > b {
     a
   } else {
@@ -104,7 +104,7 @@ fn max_int(a : Int, b : Int) -> Int {
 
 ///|
 /// Returns whether a code point extends the preceding terminal cell.
-fn is_zero_width_code_point(code_point : Int) -> Bool {
+fn is_zero_width_code_point(code_point : Int32) -> Bool {
   code_point < 0x20 ||
   (code_point >= 0x7F && code_point <= 0x9F) ||
   (code_point >= 0x0300 && code_point <= 0x036F) ||
@@ -145,7 +145,7 @@ fn is_zero_width_code_point(code_point : Int) -> Bool {
 
 ///|
 /// Returns whether a code point occupies two terminal columns.
-fn is_wide_code_point(code_point : Int) -> Bool {
+fn is_wide_code_point(code_point : Int32) -> Bool {
   code_point >= 0x1100 &&
   (
     code_point <= 0x115F ||
@@ -166,7 +166,7 @@ fn is_wide_code_point(code_point : Int) -> Bool {
 
 ///|
 /// Returns the terminal-column width of one Unicode scalar value.
-fn char_display_width(char : Char) -> Int {
+fn char_display_width(char : Char) -> Int32 {
   let code_point = char.to_int()
   if is_zero_width_code_point(code_point) {
     0
@@ -179,13 +179,13 @@ fn char_display_width(char : Char) -> Int {
 
 ///|
 /// Returns whether a code point is a regional-indicator emoji.
-fn is_regional_indicator(code_point : Int) -> Bool {
+fn is_regional_indicator(code_point : Int32) -> Bool {
   code_point >= 0x1F1E6 && code_point <= 0x1F1FF
 }
 
 ///|
 /// Returns terminal display columns, grouping ZWJ emoji and flag pairs.
-fn display_width(text : String) -> Int {
+fn display_width(text : String) -> Int32 {
   let mut width = 0
   let mut join_next = false
   let mut regional_indicator_count = 0
@@ -213,7 +213,7 @@ fn display_width(text : String) -> Int {
 }
 
 ///|
-fn max_len(lines : Array[String]) -> Int {
+fn max_len(lines : Array[String]) -> Int32 {
   let mut m = 0
   for line in lines {
     m = max_int(m, display_width(line))

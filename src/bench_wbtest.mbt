@@ -54,7 +54,7 @@ let bench_state : String =
   #|
 
 ///|
-fn fmt_num(s : String, max_len : Int) -> String {
+fn fmt_num(s : String, max_len : Int32) -> String {
   if s.length() <= max_len {
     return s
   }
@@ -71,7 +71,7 @@ fn fmt_num(s : String, max_len : Int) -> String {
 }
 
 ///|
-fn bench(name : String, n : Int, f : () -> Unit) -> Unit {
+fn bench(name : String, n : Int32, f : () -> Unit) -> Unit {
   // warmup
   for _ in 0..<(n / 10) {
     f()

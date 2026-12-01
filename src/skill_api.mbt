@@ -1,9 +1,10 @@
 ///|
 /// Output format accepted by the portable skill API.
+#derive(Debug, Eq)
 pub(all) enum OutputFormat {
   Ascii
   Svg
-} derive(Debug, Eq)
+}
 
 ///|
 /// Parse the stable CLI spelling for an output format.
@@ -52,7 +53,7 @@ fn render_svg_diagram(diagram : MermaidDiagram, options : SvgOptions) -> String 
 ///|
 pub fn render_svg_checked(
   text : String,
-  options? : SvgOptions = default_render_options(),
+  options~ : SvgOptions = default_render_options(),
 ) -> Result[String, ParseDiagnostic] {
   match parse_checked(text) {
     Ok(diagram) => Ok(render_svg_diagram(diagram, options))

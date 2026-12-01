@@ -3,16 +3,16 @@ name = "mizchi/moomaid"
 version = "0.4.0"
 
 import {
-  "moonbitlang/async@0.20.3",
-  "mizchi/syntree@0.2.3",
-  "mizchi/tui@0.10.0",
-  "mizchi/signals@0.6.5",
-  "moonbitlang/x@0.4.47",
-  "mizchi/svg@0.2.1",
-  "mizchi/font@0.7.3",
-  "mizchi/crater-layout@0.19.0",
-  "mizchi/crater-core@0.19.0",
-  "mizchi/css@0.7.3",
+  "moonbitlang/async@0.22.11",
+  "mizchi/syntree@0.2.5",
+  "mizchi/tui@0.10.3",
+  "mizchi/signals@0.6.6",
+  "moonbitlang/x@0.5.9",
+  "mizchi/svg@0.2.3",
+  "mizchi/font@0.8.0",
+  "mizchi/crater-layout@0.19.2",
+  "mizchi/crater-core@0.19.2",
+  "mizchi/css@0.8.3",
 }
 
 readme = "README.mbt.md"

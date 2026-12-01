@@ -9,7 +9,7 @@ fn directive_value(text : String) -> String {
 
 ///|
 /// Parses a flowchart subgraph declaration.
-fn parse_subgraph_header(text : String, depth : Int) -> GraphSubgraph {
+fn parse_subgraph_header(text : String, depth : Int32) -> GraphSubgraph {
   let node = parse_node_token(directive_value(text), NodeShape::Rect)
   { id: node.id, label: node.label, node_ids: [], depth, }
 }
@@ -43,7 +43,7 @@ fn subgraph_nodes_from_line(text : String) -> Array[String] {
 /// Parses flowchart nodes, edges, and one or more nested subgraphs.
 fn parse_flowchart_with_subgraphs(
   lines : Array[String],
-  header_index : Int,
+  header_index : Int32,
   direction : Direction,
 ) -> GraphDiagram {
   let (nodes, edges) = parse_flow_edges(lines, header_index, NodeShape::Rect)
@@ -96,7 +96,10 @@ fn parse_flowchart_with_subgraphs(
 
 ///|
 /// Parses Mermaid timeline entries into periods and their events.
-fn parse_timeline(lines : Array[String], header_index : Int) -> TimelineDiagram {
+fn parse_timeline(
+  lines : Array[String],
+  header_index : Int32,
+) -> TimelineDiagram {
   let mut title : String? = None
   let items : Array[TimelineItem] = []
   for i, line in lines {
@@ -140,7 +143,7 @@ fn parse_timeline(lines : Array[String], header_index : Int) -> TimelineDiagram 
 }
 
 ///|
-fn parse_mindmap(lines : Array[String], header_index : Int) -> OutlineDiagram {
+fn parse_mindmap(lines : Array[String], header_index : Int32) -> OutlineDiagram {
   let items : Array[OutlineItem] = []
   for i, line in lines {
     if i <= header_index {
@@ -157,7 +160,7 @@ fn parse_mindmap(lines : Array[String], header_index : Int) -> OutlineDiagram {
 }
 
 ///|
-fn parse_journey(lines : Array[String], header_index : Int) -> OutlineDiagram {
+fn parse_journey(lines : Array[String], header_index : Int32) -> OutlineDiagram {
   let mut title : String? = None
   let items : Array[OutlineItem] = []
   for i, line in lines {
@@ -182,7 +185,7 @@ fn parse_journey(lines : Array[String], header_index : Int) -> OutlineDiagram {
 ///|
 fn parse_pie(
   lines : Array[String],
-  header_index : Int,
+  header_index : Int32,
   header : String,
 ) -> OutlineDiagram {
   let lower = header.to_lower()
@@ -242,7 +245,7 @@ fn parse_git_commit_id(text : String) -> String {
 /// Parses Mermaid gitGraph branch, checkout, commit, and merge commands.
 fn parse_git_graph(
   lines : Array[String],
-  header_index : Int,
+  header_index : Int32,
 ) -> GitGraphDiagram {
   let events : Array[GitGraphEvent] = []
   let mut current_branch = "main"
@@ -322,7 +325,7 @@ fn parse_gantt_task(
 
 ///|
 /// Parses a useful core subset of Mermaid Gantt syntax.
-fn parse_gantt(lines : Array[String], header_index : Int) -> GanttDiagram {
+fn parse_gantt(lines : Array[String], header_index : Int32) -> GanttDiagram {
   let mut title : String? = None
   let mut date_format : String? = None
   let mut section : String? = None

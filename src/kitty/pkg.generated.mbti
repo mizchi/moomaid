@@ -8,7 +8,7 @@ import {
 // Values
 pub fn kitty_delete_all_visible() -> String
 
-pub fn render_svg_to_kitty_commands(String, Int, Int, Int, font_callback? : (Int, Double) -> (Array[@svg.PathCommand], Double)) -> Array[String]?
+pub fn render_svg_to_kitty_commands(String, Int32, Int32, Int32, font_callback? : (Int32, Double) -> (Array[@svg.PathCommand], Double)) -> Array[String]?
 
 // Errors
 

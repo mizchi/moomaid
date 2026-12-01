@@ -1,4 +1,5 @@
 ///|
+#export_name("parse")
 pub fn parse(text : String) -> MermaidDiagram {
   parse_mermaid(text)
 }
@@ -11,7 +12,7 @@ pub fn parse_checked(text : String) -> Result[MermaidDiagram, ParseDiagnostic] {
 ///|
 pub fn render_to_string(
   text : String,
-  options? : Options = default_ascii_options(),
+  options~ : Options = default_ascii_options(),
 ) -> String {
   match parse_mermaid(text) {
     Graph(g) => render_graph_ascii(g, options)
@@ -26,7 +27,7 @@ pub fn render_to_string(
 ///|
 pub fn experimental_render_to_svg(
   text : String,
-  options? : SvgOptions = default_render_options(),
+  options~ : SvgOptions = default_render_options(),
 ) -> String {
   match parse_mermaid(text) {
     Graph(g) => render_graph_svg(g, options)
@@ -85,7 +86,10 @@ pub fn SvgOptions::with_font(self : SvgOptions, font : String) -> SvgOptions {
 }
 
 ///|
-pub fn SvgOptions::with_padding(self : SvgOptions, padding : Int) -> SvgOptions {
+pub fn SvgOptions::with_padding(
+  self : SvgOptions,
+  padding : Int32,
+) -> SvgOptions {
   {
     bg: self.bg,
     fg: self.fg,
@@ -187,9 +191,9 @@ pub fn SvgOptions::with_debug_layout(self : SvgOptions) -> SvgOptions {
 ///|
 fn svg_options_from_colors(
   colors : DiagramColors,
-  font? : String = "monospace",
-  transparent? : Bool = false,
-  padding? : Int = 20,
+  font~ : String = "monospace",
+  transparent~ : Bool = false,
+  padding~ : Int32 = 20,
 ) -> SvgOptions {
   {
     bg: Some(colors.bg),
@@ -211,9 +215,9 @@ fn svg_options_from_colors(
 ///|
 pub fn svg_options_from_theme(
   name : String,
-  font? : String = "monospace",
-  transparent? : Bool = false,
-  padding? : Int = 20,
+  font~ : String = "monospace",
+  transparent~ : Bool = false,
+  padding~ : Int32 = 20,
 ) -> SvgOptions? {
   match themes.get(name) {
     Some(colors) =>

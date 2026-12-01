@@ -3,7 +3,7 @@ struct SkillOptions {
   format : @mermaid.OutputFormat
   theme : String?
   font : String?
-  padding : Int?
+  padding : Int32?
   background : String?
   transparent : Bool
   debug_layout : Bool
@@ -21,7 +21,7 @@ fn parse_options(args : Array[String]) -> Result[SkillOptions, String] {
   let mut format = @mermaid.OutputFormat::Ascii
   let mut theme : String? = None
   let mut font : String? = None
-  let mut padding : Int? = None
+  let mut padding : Int32? = None
   let mut background : String? = None
   let mut transparent = false
   let mut debug_layout = false
@@ -145,11 +145,11 @@ fn svg_options_for(
 }
 
 ///|
-fn write_error(message : String, exit_code : Int) -> Unit {
+fn write_error(message : String, exit_code : Int32) -> Unit {
   @fs.write_string_to_file("/dev/stderr", "moomaid: " + message + "\n") catch {
     _ => ()
   }
-  @sys.exit(exit_code)
+  @env.exit(exit_code)
 }
 
 ///|
