@@ -1,5 +1,5 @@
 ///|
-fn first_non_empty_line(lines : Array[String]) -> (Int, String) {
+fn first_non_empty_line(lines : Array[String]) -> (Int32, String) {
   for i, line in lines {
     let t = trim_line(line)
     if t.length() > 0 {
@@ -12,7 +12,7 @@ fn first_non_empty_line(lines : Array[String]) -> (Int, String) {
 ///|
 fn first_non_empty_line_with_column(
   lines : Array[String],
-) -> (Int, String, Int) {
+) -> (Int32, String, Int32) {
   for i, line in lines {
     let text = trim_line(line)
     if text.length() > 0 {
@@ -88,7 +88,7 @@ fn validate_mermaid(text : String) -> Result[Unit, ParseDiagnostic] {
     })
   }
   if is_flowchart_header(header) {
-    let subgraph_starts : Array[(Int, Int)] = []
+    let subgraph_starts : Array[(Int32, Int32)] = []
     for i, line in lines {
       if i <= header_index {
         continue
@@ -333,7 +333,7 @@ fn parse_edge_chain(
 ///|
 fn parse_flow_edges(
   lines : Array[String],
-  header_index : Int,
+  header_index : Int32,
   default_shape : NodeShape,
 ) -> (Array[GraphNode], Array[GraphEdge]) {
   let nodes : Map[String, GraphNode] = Map([])
@@ -362,7 +362,7 @@ fn parse_flow_edges(
 ///|
 fn parse_state(
   lines : Array[String],
-  header_index : Int,
+  header_index : Int32,
   direction : Direction,
 ) -> GraphDiagram {
   let nodes : Map[String, GraphNode] = Map([])
@@ -474,14 +474,14 @@ fn parse_state(
 ///|
 fn parse_flowchart(
   lines : Array[String],
-  header_index : Int,
+  header_index : Int32,
   direction : Direction,
 ) -> GraphDiagram {
   parse_flowchart_with_subgraphs(lines, header_index, direction)
 }
 
 ///|
-fn parse_class(lines : Array[String], header_index : Int) -> GraphDiagram {
+fn parse_class(lines : Array[String], header_index : Int32) -> GraphDiagram {
   let nodes : Map[String, GraphNode] = Map([])
   let edges : Array[GraphEdge] = []
   let mut current_class : String? = None
@@ -575,7 +575,7 @@ fn parse_class(lines : Array[String], header_index : Int) -> GraphDiagram {
 }
 
 ///|
-fn parse_er(lines : Array[String], header_index : Int) -> GraphDiagram {
+fn parse_er(lines : Array[String], header_index : Int32) -> GraphDiagram {
   let nodes : Map[String, GraphNode] = Map([])
   let edges : Array[GraphEdge] = []
   let mut current_entity : String? = None
@@ -720,7 +720,10 @@ fn parse_sequence_note(text : String) -> (String, String)? {
 }
 
 ///|
-fn parse_sequence(lines : Array[String], header_index : Int) -> SequenceDiagram {
+fn parse_sequence(
+  lines : Array[String],
+  header_index : Int32,
+) -> SequenceDiagram {
   let actors : Map[String, SequenceActor] = Map([])
   let messages : Array[SequenceMessage] = []
   let events : Array[SequenceEvent] = []

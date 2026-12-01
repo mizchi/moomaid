@@ -10,11 +10,14 @@ import {
   "mizchi/crater-core/node",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
+  targets: { "bench_wbtest.mbt": [ "js" ] },
+  // Optional arguments on these functions require JS link exports in RC1.
   link: {
     "js": {
       "exports": [
-        "parse",
         "render_to_string",
         "experimental_render_to_svg",
         "svg_options_from_theme",

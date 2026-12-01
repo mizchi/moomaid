@@ -21,7 +21,7 @@ fn split_lines(s : String) -> Array[String] {
 }
 
 ///|
-fn build_diagrams(width : Int) -> Array[DiagramEntry] {
+fn build_diagrams(width : Int32) -> Array[DiagramEntry] {
   let options : @moomaid.Options = {
     use_ascii: false,
     padding_x: 2,
@@ -230,7 +230,7 @@ async fn main {
             running = false
           @mtui.KeyEvent::Special(
             @mtui.SpecialKey::Tab,
-            @mtui.KeyModifier::None
+            @mtui.KeyModifier::None,
           ) => {
             let cur = active_tab.get()
             let next = if cur + 1 >= diagrams.length() { 0 } else { cur + 1 }

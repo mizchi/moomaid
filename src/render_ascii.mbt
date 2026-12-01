@@ -1,36 +1,37 @@
 ///|
+#derive(Debug, Eq)
 struct Canvas {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
   cells : FixedArray[String]
-} derive(Debug, Eq)
+}
 
 ///|
-fn Canvas::new(width : Int, height : Int) -> Canvas {
+fn Canvas::new(width : Int32, height : Int32) -> Canvas {
   { width, height, cells: FixedArray::make(width * height, " "), }
 }
 
 ///|
-fn Canvas::set(self : Canvas, x : Int, y : Int, ch : Char) -> Unit {
+fn Canvas::set(self : Canvas, x : Int32, y : Int32, ch : Char) -> Unit {
   if x >= 0 && y >= 0 && x < self.width && y < self.height {
     self.cells[y * self.width + x] = ch.to_string()
   }
 }
 
 ///|
-let dir_up : Int = 1
+let dir_up : Int32 = 1
 
 ///|
-let dir_down : Int = 2
+let dir_down : Int32 = 2
 
 ///|
-let dir_left : Int = 4
+let dir_left : Int32 = 4
 
 ///|
-let dir_right : Int = 8
+let dir_right : Int32 = 8
 
 ///|
-fn line_directions(ch : String) -> Int {
+fn line_directions(ch : String) -> Int32 {
   match ch {
     "─" | "-" => dir_left | dir_right
     "│" | "|" => dir_up | dir_down
@@ -62,7 +63,7 @@ let line_lut_ascii : FixedArray[Char] = [
 ]
 
 ///|
-fn resolve_line_char(dirs : Int, use_ascii : Bool) -> Char {
+fn resolve_line_char(dirs : Int32, use_ascii : Bool) -> Char {
   let idx = dirs & 0xF
   if use_ascii {
     line_lut_ascii[idx]
@@ -74,8 +75,8 @@ fn resolve_line_char(dirs : Int, use_ascii : Bool) -> Char {
 ///|
 fn Canvas::set_line(
   self : Canvas,
-  x : Int,
-  y : Int,
+  x : Int32,
+  y : Int32,
   ch : Char,
   use_ascii : Bool,
 ) -> Unit {
@@ -97,8 +98,8 @@ fn Canvas::set_line(
 /// Appends a zero-width extension to an already drawn display cell.
 fn Canvas::append_to_cell(
   self : Canvas,
-  x : Int,
-  y : Int,
+  x : Int32,
+  y : Int32,
   text : String,
 ) -> Unit {
   if x >= 0 && y >= 0 && x < self.width && y < self.height {
@@ -111,9 +112,9 @@ fn Canvas::append_to_cell(
 /// Reserves continuation cells after a wide terminal glyph.
 fn Canvas::set_continuations(
   self : Canvas,
-  x : Int,
-  y : Int,
-  width : Int,
+  x : Int32,
+  y : Int32,
+  width : Int32,
 ) -> Unit {
   for offset in 1..<width {
     let continuation_x = x + offset
@@ -127,7 +128,12 @@ fn Canvas::set_continuations(
 }
 
 ///|
-fn Canvas::draw_text(self : Canvas, x : Int, y : Int, text : String) -> Unit {
+fn Canvas::draw_text(
+  self : Canvas,
+  x : Int32,
+  y : Int32,
+  text : String,
+) -> Unit {
   let mut cx = x
   let mut last_x = 0
   let mut has_base = false
@@ -189,10 +195,10 @@ fn rounded_box_chars(use_ascii : Bool) -> (Char, Char, Char, Char, Char, Char) {
 ///|
 fn Canvas::draw_box(
   self : Canvas,
-  x : Int,
-  y : Int,
-  w : Int,
-  h : Int,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
   use_ascii : Bool,
 ) -> Unit {
   if w <= 1 || h <= 1 {
@@ -216,10 +222,10 @@ fn Canvas::draw_box(
 ///|
 fn Canvas::draw_rounded_box(
   self : Canvas,
-  x : Int,
-  y : Int,
-  w : Int,
-  h : Int,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
   use_ascii : Bool,
 ) -> Unit {
   if w <= 1 || h <= 1 {
@@ -244,10 +250,10 @@ fn Canvas::draw_rounded_box(
 /// Draws a diamond outline for Mermaid decision nodes.
 fn Canvas::draw_diamond_box(
   self : Canvas,
-  x : Int,
-  y : Int,
-  w : Int,
-  h : Int,
+  x : Int32,
+  y : Int32,
+  w : Int32,
+  h : Int32,
   use_ascii : Bool,
 ) -> Unit {
   if w < 5 || h < 5 {
@@ -291,9 +297,9 @@ fn Canvas::draw_diamond_box(
 ///|
 fn Canvas::draw_hline(
   self : Canvas,
-  x1 : Int,
-  x2 : Int,
-  y : Int,
+  x1 : Int32,
+  x2 : Int32,
+  y : Int32,
   use_ascii : Bool,
 ) -> Unit {
   let (_, _, _, _, hch, _) = box_chars(use_ascii)
@@ -306,9 +312,9 @@ fn Canvas::draw_hline(
 ///|
 fn Canvas::draw_vline(
   self : Canvas,
-  x : Int,
-  y1 : Int,
-  y2 : Int,
+  x : Int32,
+  y1 : Int32,
+  y2 : Int32,
   use_ascii : Bool,
 ) -> Unit {
   let (_, _, _, _, _, vch) = box_chars(use_ascii)
@@ -319,7 +325,7 @@ fn Canvas::draw_vline(
 }
 
 ///|
-fn arrow_char(dx : Int, dy : Int, use_ascii : Bool) -> Char {
+fn arrow_char(dx : Int32, dy : Int32, use_ascii : Bool) -> Char {
   if use_ascii {
     if dx > 0 {
       '>'
@@ -342,7 +348,7 @@ fn arrow_char(dx : Int, dy : Int, use_ascii : Bool) -> Char {
 }
 
 ///|
-fn corner_char(dx : Int, dy : Int, use_ascii : Bool) -> Char {
+fn corner_char(dx : Int32, dy : Int32, use_ascii : Bool) -> Char {
   if use_ascii {
     '+'
   } else if dx > 0 && dy > 0 {

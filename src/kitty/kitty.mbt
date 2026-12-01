@@ -5,18 +5,18 @@ let apc : String = "\u001b_G"
 let st : String = "\u001b\\"
 
 ///|
-fn kitty_command(params : String, payload? : String = "") -> String {
+fn kitty_command(params : String, payload~ : String = "") -> String {
   apc + params + ";" + payload + st
 }
 
 ///|
-fn split_payload(payload : String, chunk_size? : Int = 4096) -> Array[String] {
+fn split_payload(payload : String, chunk_size~ : Int32 = 4096) -> Array[String] {
   let chunks : Array[String] = []
   let len = payload.length()
   let mut i = 0
   while i < len {
     let end = if i + chunk_size > len { len } else { i + chunk_size }
-    let sb = StringBuilder(size_hint=end - i)
+    let sb = StringBuilder(capacity=end - i)
     for j in i..<end {
       sb.write_char(payload[j].to_int().unsafe_to_char())
     }
@@ -28,11 +28,11 @@ fn split_payload(payload : String, chunk_size? : Int = 4096) -> Array[String] {
 
 ///|
 fn kitty_transmit_rgb(
-  id : Int,
-  width : Int,
-  height : Int,
+  id : Int32,
+  width : Int32,
+  height : Int32,
   payload : String,
-  chunk_size? : Int = 4096,
+  chunk_size~ : Int32 = 4096,
 ) -> Array[String] {
   let chunks = split_payload(payload, chunk_size~)
   let commands : Array[String] = []
@@ -192,7 +192,7 @@ fn extract_attr(tag : String, attr_name : String) -> String {
 /// Replace <text> elements in SVG with <path> using font callback
 fn replace_text_with_paths(
   svg_str : String,
-  font_cb : (Int, Double) -> (Array[@svg.PathCommand], Double),
+  font_cb : (Int32, Double) -> (Array[@svg.PathCommand], Double),
 ) -> String {
   let result = StringBuilder()
   let len = svg_str.length()
@@ -335,9 +335,9 @@ fn replace_text_with_paths(
 ///|
 fn svg_string_to_image(
   svg_str : String,
-  width : Int,
-  height : Int,
-  font_callback? : (Int, Double) -> (Array[@svg.PathCommand], Double),
+  width : Int32,
+  height : Int32,
+  font_callback? : (Int32, Double) -> (Array[@svg.PathCommand], Double),
 ) -> @svg.Image? {
   // Pre-process SVG: replace <text> with <path> if font is available
   let processed_svg = match font_callback {
@@ -377,7 +377,7 @@ fn svg_string_to_image(
 
 ///|
 fn image_to_rgb_bytes(image : @svg.Image) -> Bytes {
-  let buf = Buffer(size_hint=image.width * image.height * 3)
+  let buf = Buffer(capacity=image.width * image.height * 3)
   for y in 0..<image.height {
     for x in 0..<image.width {
       let c = image.get_pixel(x, y)
@@ -392,10 +392,10 @@ fn image_to_rgb_bytes(image : @svg.Image) -> Bytes {
 ///|
 pub fn render_svg_to_kitty_commands(
   svg_str : String,
-  width : Int,
-  height : Int,
-  image_id : Int,
-  font_callback? : (Int, Double) -> (Array[@svg.PathCommand], Double),
+  width : Int32,
+  height : Int32,
+  image_id : Int32,
+  font_callback? : (Int32, Double) -> (Array[@svg.PathCommand], Double),
 ) -> Array[String]? {
   let image = svg_string_to_image(svg_str, width, height, font_callback?)
   match image {

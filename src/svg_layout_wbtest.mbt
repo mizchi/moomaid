@@ -4,7 +4,7 @@ test "orders a level by its predecessor positions to reduce crossed edges" {
     Graph(graph) => graph
     _ => abort("expected a graph diagram")
   }
-  let levels : Map[String, Int] = Map([("A", 0), ("B", 0), ("C", 1), ("D", 1)])
+  let levels : Map[String, Int32] = Map([("A", 0), ("B", 0), ("C", 1), ("D", 1)])
   let groups = order_levels_by_edges(diagram.nodes, diagram.edges, levels)
   inspect(groups[1][0].id, content="D")
   inspect(groups[1][1].id, content="C")

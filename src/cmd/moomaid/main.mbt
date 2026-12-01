@@ -83,8 +83,11 @@ fn detect_font() -> @font.TTFont? {
 ///|
 fn make_font_callback(
   font : @font.TTFont,
-) -> (Int, Double) -> (Array[@svg.PathCommand], Double) {
-  fn(codepoint : Int, font_size : Double) -> (Array[@svg.PathCommand], Double) {
+) -> (Int32, Double) -> (Array[@svg.PathCommand], Double) {
+  fn(
+    codepoint : Int32,
+    font_size : Double,
+  ) -> (Array[@svg.PathCommand], Double) {
     let outline = font.scaled_outline(codepoint, font_size)
     let gid = font.glyph_index(codepoint)
     let metrics = font.glyph_metrics(gid)
@@ -96,7 +99,7 @@ fn make_font_callback(
 }
 
 ///|
-fn render(text : String, mode : OutputMode, width : Int) -> Unit {
+fn render(text : String, mode : OutputMode, width : Int32) -> Unit {
   match mode {
     Svg => println(@mermaid.experimental_render_to_svg(text))
     Html => render_html_single(text)

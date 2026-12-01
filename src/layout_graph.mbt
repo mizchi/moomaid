@@ -7,9 +7,9 @@ let cell_py : Double = 18.0
 ///|
 fn measure_node_size(
   node : GraphNode,
-  padding_x : Int,
-  padding_y : Int,
-) -> (Int, Int) {
+  padding_x : Int32,
+  padding_y : Int32,
+) -> (Int32, Int32) {
   match node.shape {
     NodeShape::StateStart | NodeShape::StateEnd => (3, 3)
     _ => {
@@ -38,8 +38,8 @@ fn measure_node_size(
 fn compute_levels(
   nodes : Array[GraphNode],
   edges : Array[GraphEdge],
-) -> Map[String, Int] {
-  let indeg : Map[String, Int] = Map([])
+) -> Map[String, Int32] {
+  let indeg : Map[String, Int32] = Map([])
   let adj : Map[String, Array[String]] = Map([])
   for node in nodes {
     indeg.set(node.id, 0)
@@ -51,7 +51,7 @@ fn compute_levels(
     list.push(edge.to)
     adj.set(edge.from, list)
   }
-  let levels : Map[String, Int] = Map([])
+  let levels : Map[String, Int32] = Map([])
   let queue : Array[String] = []
   let processed : Map[String, Bool] = Map([])
   for id, deg in indeg {
@@ -129,16 +129,16 @@ fn compute_levels(
 ///|
 fn group_by_level(
   nodes : Array[GraphNode],
-  levels : Map[String, Int],
+  levels : Map[String, Int32],
 ) -> Array[Array[GraphNode]] {
-  let map : Map[Int, Array[GraphNode]] = Map([])
+  let map : Map[Int32, Array[GraphNode]] = Map([])
   for node in nodes {
     let level = levels.get_or_default(node.id, 0)
     let list = map.get_or_default(level, [])
     list.push(node)
     map.set(level, list)
   }
-  let keys : Array[Int] = []
+  let keys : Array[Int32] = []
   for key in map.keys() {
     keys.push(key)
   }
@@ -151,8 +151,8 @@ fn group_by_level(
 }
 
 ///|
-fn cross_positions(groups : Array[Array[GraphNode]]) -> Map[String, Int] {
-  let positions : Map[String, Int] = Map([])
+fn cross_positions(groups : Array[Array[GraphNode]]) -> Map[String, Int32] {
+  let positions : Map[String, Int32] = Map([])
   for group in groups {
     for i, node in group {
       positions.set(node.id, i)
@@ -165,9 +165,9 @@ fn cross_positions(groups : Array[Array[GraphNode]]) -> Map[String, Int] {
 fn neighbor_score(
   node : GraphNode,
   edges : Array[GraphEdge],
-  positions : Map[String, Int],
+  positions : Map[String, Int32],
   incoming : Bool,
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let mut sum = 0
   let mut count = 0
   for edge in edges {
@@ -194,7 +194,7 @@ fn neighbor_score(
 fn sort_group_by_neighbors(
   group : Array[GraphNode],
   edges : Array[GraphEdge],
-  positions : Map[String, Int],
+  positions : Map[String, Int32],
   incoming : Bool,
 ) -> Unit {
   group.sort_by(fn(left, right) {
@@ -229,7 +229,7 @@ fn sort_group_by_neighbors(
 fn order_levels_by_edges(
   nodes : Array[GraphNode],
   edges : Array[GraphEdge],
-  levels : Map[String, Int],
+  levels : Map[String, Int32],
 ) -> Array[Array[GraphNode]] {
   let groups = group_by_level(nodes, levels)
   for group in groups {
@@ -271,7 +271,7 @@ fn make_flex_style(
 }
 
 ///|
-fn make_leaf_style(w : Int, h : Int) -> @style.Style {
+fn make_leaf_style(w : Int32, h : Int32) -> @style.Style {
   let s = @style.Style::default()
   s.width = @types.Dimension::Length(w.to_double())
   s.height = @types.Dimension::Length(h.to_double())
@@ -280,7 +280,7 @@ fn make_leaf_style(w : Int, h : Int) -> @style.Style {
 
 ///|
 /// Returns the deepest subgraph containing a node.
-fn node_subgraph_depth(diagram : GraphDiagram, node_id : String) -> Int {
+fn node_subgraph_depth(diagram : GraphDiagram, node_id : String) -> Int32 {
   let mut depth = 0
   for subgraph in diagram.subgraphs {
     for member_id in subgraph.node_ids {
@@ -294,7 +294,7 @@ fn node_subgraph_depth(diagram : GraphDiagram, node_id : String) -> Int {
 
 ///|
 /// Returns the maximum nested subgraph depth in a diagram.
-fn max_subgraph_depth(diagram : GraphDiagram) -> Int {
+fn max_subgraph_depth(diagram : GraphDiagram) -> Int32 {
   let mut depth = 0
   for subgraph in diagram.subgraphs {
     if subgraph.depth + 1 > depth {
@@ -310,7 +310,7 @@ fn layout_graph(diagram : GraphDiagram, options : Options) -> PositionedGraph {
   let padding_y = options.padding_y
   let subgraph_offset = if diagram.subgraphs.length() > 0 { 2 } else { 0 }
   let nested_subgraph_offset = max_subgraph_depth(diagram) * 2
-  let size_map : Map[String, (Int, Int)] = Map([])
+  let size_map : Map[String, (Int32, Int32)] = Map([])
   for n in diagram.nodes {
     size_map.set(n.id, measure_node_size(n, padding_x, padding_y))
   }

@@ -33,12 +33,12 @@ fn arrow_marker_defs(color : String) -> String {
 }
 
 ///|
-fn to_px_x(x : Int) -> Double {
+fn to_px_x(x : Int32) -> Double {
   x.to_double() * cell_px
 }
 
 ///|
-fn to_px_y(y : Int) -> Double {
+fn to_px_y(y : Int32) -> Double {
   y.to_double() * cell_py
 }
 
@@ -49,7 +49,7 @@ fn same_edge_lane(left : GraphEdge, right : GraphEdge) -> Bool {
 }
 
 ///|
-fn edge_lane_offset(edges : Array[PositionedEdge], index : Int) -> Double {
+fn edge_lane_offset(edges : Array[PositionedEdge], index : Int32) -> Double {
   let target = edges[index].edge
   let mut count = 0
   let mut rank = 0
@@ -270,7 +270,7 @@ fn graph_svg_viewport(
 fn graph_svg_bounds(
   diagram : GraphDiagram,
   layout : PositionedGraph,
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let (_, _, width, height) = graph_svg_viewport(diagram, layout)
   ((width / cell_px).ceil().to_int(), (height / cell_py).ceil().to_int())
 }
@@ -323,7 +323,7 @@ fn svg_open(
 ///|
 priv enum DebugBoxKind {
   Node(String)
-  EdgeLabel(Int)
+  EdgeLabel(Int32)
   SubgraphLabel
   Collision
 }
@@ -546,7 +546,7 @@ fn debug_edge_hits_box(
 ///|
 fn debug_edge_owns_box(
   edge : PositionedEdge,
-  edge_index : Int,
+  edge_index : Int32,
   box : DebugBox,
 ) -> Bool {
   match box.kind {

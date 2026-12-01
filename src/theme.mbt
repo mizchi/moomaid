@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct DiagramColors {
   bg : String
   fg : String
@@ -7,9 +8,10 @@ pub struct DiagramColors {
   muted : String
   surface : String
   border : String
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct SvgOptions {
   bg : String?
   fg : String?
@@ -20,26 +22,28 @@ pub struct SvgOptions {
   border : String?
   font : String?
   transparent : Bool?
-  padding : Int?
+  padding : Int32?
   title : String?
   description : String?
   debug_layout : Bool?
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) struct Options {
   use_ascii : Bool
-  padding_x : Int
-  padding_y : Int
-  box_border_padding : Int
-  max_width : Int
-} derive(Debug, Eq)
+  padding_x : Int32
+  padding_y : Int32
+  box_border_padding : Int32
+  max_width : Int32
+}
 
 ///|
+#derive(Debug, Eq)
 struct Defaults {
   bg : String
   fg : String
-} derive(Debug, Eq)
+}
 
 ///|
 let defaults : Defaults = { bg: "#FFFFFF", fg: "#27272A", }
@@ -105,7 +109,7 @@ fn resolve_transparent(options : SvgOptions) -> Bool {
 }
 
 ///|
-fn resolve_svg_padding(options : SvgOptions) -> Int {
+fn resolve_svg_padding(options : SvgOptions) -> Int32 {
   opt_or(options.padding, 20)
 }
 
